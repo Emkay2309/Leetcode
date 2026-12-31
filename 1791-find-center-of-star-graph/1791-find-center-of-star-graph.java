@@ -1,20 +1,10 @@
 class Solution {
     public int findCenter(int[][] edges) {
         int n = edges.length;
-        int nodes = n+1;
-        int [] degree = new int [nodes+1];
+        int a = edges[0][0] , b = edges[0][1] , c = edges[1][0] , d = edges[1][1];
+        if( (a == c ) || (a == d) ) return a;
+        else return b;
 
-        for (int[] edge : edges) {
-            int u = edge[0];
-            int v = edge[1];
-            degree[u]++;
-            degree[v]++;
-        }
-
-        for(int i=0 ; i<=nodes ; i++) {
-            if(degree[i] == n) return i;
-        }
-
-        return -1;
+        
     }
 }
