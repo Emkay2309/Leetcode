@@ -1,17 +1,18 @@
 class Solution {
-
     public int findCenter(int[][] edges) {
-        Map<Integer, Integer> degree = new HashMap<>();
+        int n = edges.length;
+        int nodes = n+1;
+        int [] degree = new int [nodes+1];
 
         for (int[] edge : edges) {
-            degree.put(edge[0], degree.getOrDefault(edge[0], 0) + 1);
-            degree.put(edge[1], degree.getOrDefault(edge[1], 0) + 1);
+            int u = edge[0];
+            int v = edge[1];
+            degree[u]++;
+            degree[v]++;
         }
 
-        for (int node : degree.keySet()) {
-            if (degree.get(node) == edges.length) {
-                return node;
-            }
+        for(int i=0 ; i<=nodes ; i++) {
+            if(degree[i] == n) return i;
         }
 
         return -1;
